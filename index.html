@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardana Dental Clinic | Premier Implant Centre in Mohali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Top Urgency Bar -->
+    <div class="bg-blue-600 text-white text-sm py-2 px-4 text-center font-medium">
+        ⭐ Rated 4.9/5 by 120+ Patients in Mohali | Trusted Dental Care & Implant Specialists
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="text-2xl font-extrabold text-blue-900">SARDANA<span class="text-blue-600">DENTAL</span></div>
+            <div class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                <a href="#services" class="hover:text-blue-600 transition">Services</a>
+                <a href="#why" class="hover:text-blue-600 transition">Why Us</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+            </div>
+            <a href="#booking" class="bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="gradient-bg text-white py-20 px-6">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 px-4 py-1 rounded-full text-sm font-semibold mb-6">
+                    <span>★ 4.9 Verified Google Rating</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">World-Class Dental Care in the Heart of <span class="text-blue-400">Mohali</span></h1>
+                <p class="text-slate-300 text-lg mb-8">From routine care to advanced dental implants, Sardana Dental Clinic combines precision technology with compassionate care for your perfect smile.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#booking" class="bg-white text-blue-900 px-8 py-4 rounded-xl font-bold text-center hover:bg-slate-200 transition">Book Consultation</a>
+                    <a href="https://wa.me/919872510600?text=Hello%20Sardana%20Dental%20Clinic,%20I%20want%20to%20inquire%20about%20your%20services." class="border border-slate-600 px-8 py-4 rounded-xl font-bold text-center hover:bg-slate-800 transition">WhatsApp Us</a>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-8 text-slate-900 shadow-2xl">
+                <h3 class="text-xl font-bold mb-4">Clinic Performance Stats</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-100 rounded-xl"> <span class="text-2xl font-bold text-blue-600">120+</span><p class="text-sm">Verified Reviews</p></div>
+                    <div class="p-4 bg-slate-100 rounded-xl"> <span class="text-2xl font-bold text-blue-600">10+</span><p class="text-sm">Years Experience</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 px-6 container mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-16">Our Core Services</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+            {[ {title: "Signature Consultation", desc: "Full diagnostic & personalized plan"}, {title: "Implant Centre", desc: "State-of-the-art dental implants"}, {title: "Enterprise Care", desc: "Comprehensive family packages"}, {title: "VIP 24/7 Support", desc: "Priority care for emergency needs"} ].map(service => `
+            <div class="p-8 bg-white border border-slate-200 rounded-2xl hover:shadow-lg transition">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6 text-xl">🦷</div>
+                <h4 class="text-xl font-bold mb-2">${service.title}</h4>
+                <p class="text-slate-600 text-sm mb-4">${service.desc}</p>
+            </div>`).join('')}
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="py-20 bg-slate-100 px-6">
+        <div class="max-w-xl mx-auto bg-white p-10 rounded-3xl shadow-sm">
+            <h2 class="text-3xl font-bold mb-6">Schedule Your Visit</h2>
+            <div id="statusMessage" class="hidden p-4 mb-4 rounded-lg bg-green-100 text-green-700 text-center font-medium"></div>
+            <form id="appointmentForm" class="space-y-4">
+                <input type="text" placeholder="Full Name" required class="w-full p-4 rounded-xl border border-slate-300">
+                <input type="tel" placeholder="Phone Number" required class="w-full p-4 rounded-xl border border-slate-300">
+                <select class="w-full p-4 rounded-xl border border-slate-300">
+                    <option>Consultation</option>
+                    <option>Dental Implants</option>
+                    <option>Routine Checkup</option>
+                </select>
+                <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700">Request Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6 container mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">Common Questions</h2>
+        <div class="max-w-2xl mx-auto space-y-4">
+            <div class="border border-slate-200 rounded-xl">
+                <button class="faq-btn w-full text-left p-6 font-bold flex justify-between items-center">Are you open on weekends? <span class="text-blue-600">+</span></button>
+                <div class="faq-content hidden px-6 pb-6 text-slate-600">Yes, we provide flexible scheduling to accommodate our patients.</div>
+            </div>
+            <div class="border border-slate-200 rounded-xl">
+                <button class="faq-btn w-full text-left p-6 font-bold flex justify-between items-center">Do you offer dental implants? <span class="text-blue-600">+</span></button>
+                <div class="faq-content hidden px-6 pb-6 text-slate-600">We are a dedicated implant centre with highly experienced specialists.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6">
+        <div class="container mx-auto grid md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="text-white font-bold mb-4">Sardana Dental Clinic</h4>
+                <p>SCF 14, Phase 7, Mohali, Punjab 160059</p>
+                <a href="tel:+919872510600" class="block mt-2 text-blue-400">+91 98725 10600</a>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Links</h4>
+                <ul class="space-y-2"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-8 border-t border-slate-800 text-sm">© 2024 Sardana Dental Clinic. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        // Form Handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('statusMessage');
+            status.textContent = "Thank you! We have received your request and will contact you shortly.";
+            status.classList.remove('hidden');
+            this.reset();
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                content.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
